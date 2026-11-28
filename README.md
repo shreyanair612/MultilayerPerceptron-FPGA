@@ -1,2 +1,32 @@
 # MultilayerPerceptron-FPGA
 EE454 Final Project. FGPA Multilayer Perceptron (MLP)
+
+## How the Python model works
+
+`python/MLP.py` trains a tiny neural network to recognize handwritten digits 0-9, then prints the weights it learned so we can put it into hardware.
+
+### The network's shape [64 -> 8 -> 10]
+
+- **64 inputs:** each image is 8*8 pixels = 64 numbers
+- **8 hidden neurons:** the "thinking" layer in the middle
+- **10 outputs:** one score per digit, the answer = digit with highest score
+
+### Program output meaning
+
+**1. Training (`Epoch 1` ... `Epoch 30`)**
+The network practices on the training images 30 times. The loss represents
+how wrong it is, and it drops after training 30 times, so the model is learning.
+
+**2. Float accuracy (88.89%)**
+The model is tested on images it has never seen, and it gets ~89/100 correct.
+
+**3. Parameters**
+Given in first FLOAT32, then simplified into whole number values in INT8 (used for Verilog)
+- W1_q: importance (weight) of each pixel to each hidden neuron [612 (64*8)]
+- b1_q: starting value added to each hidden neuron [8 (# of hidden neurons)]
+- W2_q: importance of each hidden neuron to each digit [80 (8*10)]
+- b2_q: starting value added to each digit's score [10 (# of digits)]
+- SCALE_W1 & SCALE_W2: how to convert whole numbers back to decimals
+
+**4. Quantized Accuracy (87.22%)**
+Accuracy using the whole number values.
