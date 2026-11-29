@@ -32,3 +32,25 @@ Given in first FLOAT32, then simplified into whole number values in INT8 (used f
 
 **4. Quantized Accuracy (87.22%)**  
 Accuracy using the whole number values.
+
+## Phase 1: MLP in Verilog
+
+Hardware takes in image one pixel at a time and outputs predicted digit (0-9)   
+Does the same whole number math done as `python/MLP.py`  
+
+### Files
+- `phase1/src/mlp.v`: the MLP module
+- `phase1/tb/tb_mlp.v`: the testbench
+
+### How it works
+1. `IDLE`: wait for an image
+2. `LAYER1`: multiply the 64 pixels by their weights
+3. `BIAS1`: add bias, turn negatives into 0, shrink to 8 bits
+4. `LAYER2`: multiply the 8 hidden values by their weights
+5. `BIAS2`: add bias to the 10 digit scores
+6. `SELECT`: select the highest score
+7. `FINISH`: output the answer
+All of this takes 76 clock ticks per image.
+
+### Results
+5 test images, with results that are compared against the results of `python/MLP.py`
