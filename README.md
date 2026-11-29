@@ -1,5 +1,7 @@
 # MultilayerPerceptron-FPGA
-EE454 Final Project. FGPA Multilayer Perceptron (MLP)
+FGPA Multilayer Perceptron (MLP)
+EE454 Final Project, Fall 2026
+Alex Chen, Phong Nguyen, Shreya Nair
 
 ## How the Python model works
 
