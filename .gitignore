@@ -2,4 +2,3 @@
 .venv/
 *.out
 *.vcd
-phase1/data/
