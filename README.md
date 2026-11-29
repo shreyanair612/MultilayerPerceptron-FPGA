@@ -1,6 +1,6 @@
 # MultilayerPerceptron-FPGA
-FGPA Multilayer Perceptron (MLP)
-EE454 Final Project, Fall 2026
+FGPA Multilayer Perceptron (MLP)  
+EE454 Final Project, Fall 2026  
 Alex Chen, Phong Nguyen, Shreya Nair
 
 ## How the Python model works
@@ -15,20 +15,20 @@ Alex Chen, Phong Nguyen, Shreya Nair
 
 ### Program output meaning
 
-**1. Training (`Epoch 1` ... `Epoch 30`)**
-The network practices on the training images 30 times. The loss represents
-how wrong it is, and it drops after training 30 times, so the model is learning.
+**1. Training (`Epoch 1` ... `Epoch 30`)**  
+The network practices on the training images 30 times. The loss represents  
+how wrong it is, and it drops after training 30 times, so the model is learning.  
 
-**2. Float accuracy (88.89%)**
+**2. Float accuracy (88.89%)**  
 The model is tested on images it has never seen, and it gets ~89/100 correct.
 
-**3. Parameters**
-Given in first FLOAT32, then simplified into whole number values in INT8 (used for Verilog)
+**3. Parameters**  
+Given in first FLOAT32, then simplified into whole number values in INT8 (used for Verilog)  
 - W1_q: importance (weight) of each pixel to each hidden neuron [612 (64*8)]
 - b1_q: starting value added to each hidden neuron [8 (# of hidden neurons)]
 - W2_q: importance of each hidden neuron to each digit [80 (8*10)]
 - b2_q: starting value added to each digit's score [10 (# of digits)]
 - SCALE_W1 & SCALE_W2: how to convert whole numbers back to decimals
 
-**4. Quantized Accuracy (87.22%)**
+**4. Quantized Accuracy (87.22%)**  
 Accuracy using the whole number values.
